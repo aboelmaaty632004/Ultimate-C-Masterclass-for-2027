@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="01-Simple-Calculator/01-Simple-Calculator.csproj" />
+  <Project Path="02-TodoList/02-TodoList.csproj" Id="53ede415-d800-4172-bc18-3915d1dafdfd" />
 </Solution>

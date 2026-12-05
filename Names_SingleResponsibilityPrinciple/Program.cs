@@ -1,10 +1,12 @@
 ﻿var names = new Names();
+var repository = new StringsTextualRepository();
 var path = names.BuildFilePath();
 
 if (File.Exists(path))
 {
     Console.WriteLine("Names file already exists. Loading names.");
-    names.ReadFromTextFile();
+    List<string> stringsFromFile = repository.Read(path);
+    names.AddNames(stringsFromFile);
 }
 else
 {
@@ -17,45 +19,61 @@ else
     names.AddName("123 definitely not a valid name");
 
     Console.WriteLine("Saving names to a file.");
-    names.WriteToTextFile();
+    // {names.All} Even if it doesn't have a setter,
+    // it can still be modified from outside of the Names class.
+    repository.Write(path, names.All);
 }
 
 Console.WriteLine(names.Format());
 Console.ReadKey();
 
-class Names
+class NamesValidator
 {
-    private List<string> _names = new List<string>();
-
-    public void AddName(string name)
-    {
-        if (IsValidName(name))
-        {
-            _names.Add(name);
-        }
-    }
-
-    private bool IsValidName(string name)
+    public bool IsValid(string name)
     {
         return name.Length >= 2 &&
                name.Length < 25 &&
                char.IsUpper(name[0]) &&
                name.All(char.IsLetter);
     }
+}
 
-    public void ReadFromTextFile()
+class StringsTextualRepository
+{
+    private static readonly string s_separator = Environment.NewLine;
+    public List<string> Read(string filePath)
     {
-        var fileContents = File.ReadAllText(BuildFilePath());
-        var namesFromFile = fileContents.Split(Environment.NewLine).ToList();
-        foreach (var name in namesFromFile)
+        var fileContents = File.ReadAllText(filePath);
+        return fileContents.Split(s_separator).ToList();
+    }
+
+    public void Write(string filePath, List<string> strings)
+    {
+        File.WriteAllText(filePath, string.Join(s_separator, strings));
+    }
+}
+
+class Names
+{
+    public List<string> All = new List<string>();
+    private readonly NamesValidator _namesValidator = new NamesValidator();
+
+    // I placed the AddNames method above the AddName method because it uses it.
+    // This is the recommended order when we have one method using another.
+    public void AddNames(List<string> names)
+    {
+        foreach (var name in names)
         {
             AddName(name);
         }
     }
 
-    public void WriteToTextFile()
+    public void AddName(string name)
     {
-        File.WriteAllText(BuildFilePath(), Format());
+        if (_namesValidator.IsValid(name))
+        {
+            All.Add(name);
+        }
     }
 
     public string BuildFilePath()
@@ -67,6 +85,6 @@ class Names
 
     public string Format()
     {
-        return string.Join(Environment.NewLine, _names);
+        return string.Join(Environment.NewLine, All);
     }
 }

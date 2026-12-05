@@ -1,6 +1,6 @@
 ﻿var names = new Names();
 var repository = new StringsTextualRepository();
-var path = names.BuildFilePath();
+var path = new NamesFilePathBuilder().BuildFilePath();
 
 if (File.Exists(path))
 {
@@ -24,7 +24,7 @@ else
     repository.Write(path, names.All);
 }
 
-Console.WriteLine(names.Format());
+Console.WriteLine(new NamesFormatter().Format(names.All));
 Console.ReadKey();
 
 class NamesValidator
@@ -53,6 +53,24 @@ class StringsTextualRepository
     }
 }
 
+class NamesFilePathBuilder
+{
+    public string BuildFilePath()
+    {
+        //we could imagine this is much more complicated,
+        //for example provided by the user and validated
+        return "names.txt";
+    }
+}
+
+class NamesFormatter
+{
+    public string Format(List<string> names)
+    {
+        return string.Join(Environment.NewLine, names);
+    }
+}
+
 class Names
 {
     public List<string> All = new List<string>();
@@ -74,17 +92,5 @@ class Names
         {
             All.Add(name);
         }
-    }
-
-    public string BuildFilePath()
-    {
-        //we could imagine this is much more complicated,
-        //for example provided by the user and validated
-        return "names.txt";
-    }
-
-    public string Format()
-    {
-        return string.Join(Environment.NewLine, All);
     }
 }

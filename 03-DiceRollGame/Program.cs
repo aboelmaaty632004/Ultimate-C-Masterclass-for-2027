@@ -8,6 +8,7 @@ var guessingGame = new GuessingGame(dice);
 GameResult gameResult = guessingGame.Play();
 GuessingGame.PrintResult(gameResult);
 
+const int CommitNumber = 2;
 const string Name = "AbdelrahmanAhmed63";
 const string Email = "barmga72@gmail.com";
 const string MyRepository = "AbdelrahmanAhmed63";

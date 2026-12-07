@@ -7,5 +7,6 @@ var guessingGame = new GuessingGame(dice);
 
 GameResult gameResult = guessingGame.Play();
 GuessingGame.PrintResult(gameResult);
+Console.WriteLine("Hello, barmga72@gmail.com");
 
 Console.ReadKey();

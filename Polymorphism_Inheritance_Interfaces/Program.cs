@@ -1,14 +1,11 @@
 ﻿var numbers = new List<int> { 1, 4, 6, -1, 12, 44, -8, -19 };
-bool shallAddPositiveOnly = true;
+bool shallAddPositiveOnly = false;
 
-int sum;
-if (shallAddPositiveOnly)
-{
-    sum = new PositiveNumbersSumCalculator().Calculate(numbers);
-}
-else
-{
-    sum = new NumbersSumCalculator().Calculate(numbers);
-}
+NumbersSumCalculator calculator =
+    shallAddPositiveOnly ?
+    new PositiveNumbersSumCalculator() :
+    new NumbersSumCalculator();
+
+int sum = calculator.Calculate(numbers);
 Console.WriteLine("Sum is: " + sum);
 Console.ReadKey();

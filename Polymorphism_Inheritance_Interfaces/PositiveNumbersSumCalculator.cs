@@ -1,15 +1,8 @@
 ﻿public class PositiveNumbersSumCalculator
+        : NumbersSumCalculator
 {
-    public int Calculate(List<int> numbers)
+    protected override bool ShallBeAdded(int number)
     {
-        int sum = 0;
-        foreach (var number in numbers)
-        {
-            if (number > 0)
-            {
-                sum += number;
-            }
-        }
-        return sum;
+        return number > 0;
     }
 }

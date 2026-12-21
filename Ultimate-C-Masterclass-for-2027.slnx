@@ -2,6 +2,7 @@
   <Project Path="01-Simple-Calculator/01-Simple-Calculator.csproj" />
   <Project Path="02-TodoList/02-TodoList.csproj" Id="53ede415-d800-4172-bc18-3915d1dafdfd" />
   <Project Path="03-DiceRollGame/03-DiceRollGame.csproj" Id="13c989d0-141d-4bd6-bfb5-abaae761eae9" />
+  <Project Path="04-CookieCookbook/04-CookieCookbook.csproj" Id="b1b2864b-18ac-4ccf-867f-abd2b83b9169" />
   <Project Path="Names_SingleResponsibilityPrinciple/Names_SingleResponsibilityPrinciple.csproj" Id="a0f57d75-6c74-47bb-ad03-e7bde37900ac" />
   <Project Path="Polymorphism_Inheritance_Interfaces/Polymorphism_Inheritance_Interfaces.csproj" Id="57169d56-7cdf-4efc-9b74-766d7c739a3f" />
 </Solution>
